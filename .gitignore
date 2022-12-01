@@ -1,0 +1,22 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local config and data
+.env
+storage/db/*.sqlite3
+
+# Web
+node_modules/
+dist/
+*.log
+.vscode/
+.idea/
