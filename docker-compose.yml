@@ -1,0 +1,17 @@
+# A local PostgreSQL for the app and the test suite.
+#   docker compose up -d postgres
+#   DATABASE_URL=postgresql+psycopg://zego:zego@127.0.0.1:5432/zego make migrate
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: zego
+      POSTGRES_PASSWORD: zego
+      POSTGRES_DB: zego
+    ports:
+      - "5432:5432"
+    volumes:
+      - zego-postgres:/var/lib/postgresql/data
+
+volumes:
+  zego-postgres:
