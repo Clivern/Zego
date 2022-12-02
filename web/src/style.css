@@ -1,0 +1,35 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #37352f;
+  background: #ffffff;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.options {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.options th,
+.options td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e6e4df;
+}
+
+.options th {
+  font-weight: 600;
+}
+
+.error {
+  color: #b42318;
+}
