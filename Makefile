@@ -46,6 +46,18 @@ test:
 	$(uv) run pytest
 
 
+## test-unit: Run the unit tests, which need no database or app.
+.PHONY: test-unit
+test-unit:
+	$(uv) run pytest tests/unit
+
+
+## test-integration: Run the tests that build the app and use the database.
+.PHONY: test-integration
+test-integration:
+	$(uv) run pytest tests/integration
+
+
 ## migrate: Apply pending database migrations.
 .PHONY: migrate
 migrate:

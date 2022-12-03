@@ -43,6 +43,10 @@ Follow PEP 257 with the Google style for sections.
 
 Keep inline comments to a short phrase. Don't explain the design or restate the code.
 
+## Tests
+
+`tests/unit/` has tests of pure code, with no app, database or HTTP. `tests/integration/` has tests that build the app or use the database. Its fixtures are in `tests/integration/conftest.py`. Run `make test-unit` or `make test-integration`.
+
 ## Checks
 
 Run `make ci` before you finish. Build the frontend with `make web-build` before you run the server, since the app serves `web/dist`.

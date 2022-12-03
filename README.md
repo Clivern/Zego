@@ -25,6 +25,8 @@ make run           # migrate, then serve on http://localhost:8000
 
 ```sh
 make ci                          # lint, types and tests
+make test-unit                    # unit tests only
+make test-integration            # tests that use the app and database
 make migrate                     # apply migrations
 make migration name="add users"  # create a migration from model changes
 make dev                         # API with reload
