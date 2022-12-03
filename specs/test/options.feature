@@ -12,7 +12,7 @@ Feature: Options
     When the user GETs /api/v1/options
     Then the response is 200
     And the body is a list with 5 items
-    And the body contains {"key": "app.name", "value": "ZEGO"}
+    And the body contains {"key": "app.name", "value": "Zego"}
 
   Scenario: Options are sorted by key
     When the user GETs /api/v1/options

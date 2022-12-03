@@ -17,7 +17,7 @@ class Envs(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    app_name: str = "ZEGO"
+    app_name: str = "Zego"
     app_url: str = "http://localhost:8000"
     log_level: str = "INFO"
     # An async SQLAlchemy URL: sqlite+aiosqlite:/// or postgresql+psycopg://.

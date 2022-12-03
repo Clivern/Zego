@@ -1,6 +1,6 @@
 # API Specs
 
-Each `.feature` file describes how one area of the ZEGO app must behave. An agent runs them against a live server with real HTTP requests and reports what passed.
+Each `.feature` file describes how one area of the Zego app must behave. An agent runs them against a live server with real HTTP requests and reports what passed.
 
 | File | Area |
 | --- | --- |

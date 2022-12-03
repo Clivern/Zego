@@ -27,7 +27,7 @@ def test_options_come_from_the_table_sorted_by_key(client: TestClient):
     assert response.status_code == 200
     keys = [option["key"] for option in response.json()]
     assert keys == sorted(keys)
-    assert {"key": "app.name", "value": "ZEGO"} in response.json()
+    assert {"key": "app.name", "value": "Zego"} in response.json()
 
 
 def test_options_reflect_table_changes(client: TestClient, migrated: str):

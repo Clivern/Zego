@@ -51,7 +51,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=env.app_name,
         version=VERSION,
-        description="ZEGO: an API layer and a Vue frontend in one app.",
+        description="Zego: an API layer and a Vue frontend in one app.",
         lifespan=lifespan,
     )
 

@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 def test_openapi_schema_lists_every_route(client: TestClient):
     schema = client.get("/openapi.json").json()
 
-    assert schema["info"]["title"] == "ZEGO"
+    assert schema["info"]["title"] == "Zego"
     assert {"/_health", "/_ready", "/api/v1/options"} <= set(schema["paths"])
     assert "/_metrics" not in schema["paths"]
 

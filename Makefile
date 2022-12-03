@@ -4,7 +4,7 @@ npm           ?= npm
 
 help: Makefile
 	@echo
-	@echo " Choose a command to run in ZEGO:"
+	@echo " Choose a command to run in Zego:"
 	@echo
 	@awk '/^## / { sub(/^## /, ""); i = index($$0, ": "); printf "  %-12s  %s\n", substr($$0, 1, i - 1), substr($$0, i + 2) }' $<
 	@echo

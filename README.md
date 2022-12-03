@@ -1,4 +1,4 @@
-# ZEGO
+# Zego
 
 A FastAPI app with a Vue frontend, served from one process. Async end to end, with Alembic migrations.
 
@@ -55,6 +55,13 @@ docker run -p 8000:8000 zego
 ```
 
 `entry.sh` runs migrations, then starts the server with `exec`, so `docker stop` shuts it down cleanly.
+
+## Layout
+
+- `app/clients/`: clients for external services. Add one module per service.
+- `app/controller/`: routes, one module per feature.
+- `app/service/`: logic behind the routes.
+- `app/repository/`: database access, one module per table.
 
 ## Specs
 

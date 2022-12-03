@@ -1,4 +1,4 @@
-# ZEGO — Agent Guide
+# Zego — Agent Guide
 
 A FastAPI skeleton with a Vue frontend served by the same app. It is async end to end: async routes, async SQLAlchemy on `aiosqlite`, and Alembic migrations. There are no workers.
 
@@ -11,6 +11,7 @@ A FastAPI skeleton with a Vue frontend served by the same app. It is async end t
 - `app/model/`: tables. Each model is imported in `app/model/__init__.py`.
 - `app/repository/`: database access, one module per table. Repositories flush but never commit.
 - `app/container.py`: `Services`, one per request, built on the request's session. Each service is a `cached_property`. Routes take it as one parameter, `svc: Svcs`, and call `svc.options.list_all()`. Add a service there when you add a module.
+- `app/clients/`: clients for external services, one module per service, such as `stripe.py`. Services call clients. Routes never call a client directly.
 - `app/service/`: logic behind the routes. `health.py` holds the readiness checks.
 - `app/controller/`: HTTP routes, one module per feature. Each module has its own router `r` with its own prefix, such as `options.py` with `/api/v1/options`. `health.py` has `/_health`, `/_ready` and `/_metrics` with no prefix. `main.py` includes every router. Routes never build services or open sessions themselves.
 - `app/schemas.py`: response models.

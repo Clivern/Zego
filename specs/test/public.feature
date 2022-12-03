@@ -29,7 +29,7 @@ Feature: Public routes
     Then the response is 200
     And the body has paths
     And the body contains "/api/v1/options"
-    And the body contains "\"title\":\"ZEGO\""
+    And the body contains "\"title\":\"Zego\""
 
   Scenario: The OpenAPI schema omits metrics
     When the user GETs /openapi.json

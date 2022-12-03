@@ -18,7 +18,7 @@ branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
 DEFAULT_OPTIONS = [
-    ("app.name", "ZEGO"),
+    ("app.name", "Zego"),
     ("app.version", "0.1.0"),
     ("feature.database", True),
     ("feature.workers", False),
