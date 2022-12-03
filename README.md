@@ -49,6 +49,14 @@ TEST_DATABASE_URL=postgresql+psycopg://zego:zego@127.0.0.1:5432/zego_test make t
 
 ## Docker
 
+Run the app and PostgreSQL together:
+
+```sh
+docker compose up -d --build   # http://localhost:8000
+```
+
+Or the image alone:
+
 ```sh
 docker build -t zego .
 docker run -p 8000:8000 zego

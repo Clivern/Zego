@@ -1,7 +1,19 @@
-# A local PostgreSQL for the app and the test suite.
+# The app and PostgreSQL.
+#   docker compose up -d --build
+#   http://localhost:8000
+# Only PostgreSQL, for running the app outside Docker:
 #   docker compose up -d postgres
-#   DATABASE_URL=postgresql+psycopg://zego:zego@127.0.0.1:5432/zego make migrate
 services:
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://zego:zego@postgres:5432/zego
+    ports:
+      - "8000:8000"
+
   postgres:
     image: postgres:16-alpine
     environment:
@@ -12,6 +24,11 @@ services:
       - "5432:5432"
     volumes:
       - zego-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zego -d zego"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
 volumes:
   zego-postgres:
