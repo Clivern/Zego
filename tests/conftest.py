@@ -31,12 +31,7 @@ def web_dist(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (dist / "index.html").write_text("<!DOCTYPE html><div id=app></div>")
     (dist / "assets" / "app.js").write_text("console.log('zego')")
 
-    monkeypatch.setenv("WEB_DIST_PATH", str(dist))
-    get_envs.cache_clear()
-
-    yield dist
-
-    get_envs.cache_clear()
+    return dist
 
 
 @pytest.fixture
@@ -51,7 +46,7 @@ def migrated(db_url: str) -> str:
 
 @pytest.fixture
 def app(migrated: str, web_dist: Path) -> FastAPI:
-    return create_app()
+    return create_app(web_dist)
 
 
 @pytest.fixture

@@ -3,7 +3,6 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 
-from app.config import get_envs
 from app.main import create_app
 
 
@@ -85,10 +84,7 @@ def test_path_traversal_does_not_leave_dist(client: TestClient, web_dist: Path):
     assert "nope" not in response.text
 
 
-def test_without_build_only_api_is_served(migrated: str, tmp_path: Path, monkeypatch):
-    monkeypatch.setenv("WEB_DIST_PATH", str(tmp_path / "missing"))
-    get_envs.cache_clear()
-
-    with TestClient(create_app()) as client:
+def test_without_build_only_api_is_served(migrated: str, tmp_path: Path):
+    with TestClient(create_app(tmp_path / "missing")) as client:
         assert client.get("/_health").status_code == 200
         assert client.get("/").status_code == 404

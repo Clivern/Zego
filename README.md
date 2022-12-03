@@ -7,7 +7,6 @@ A FastAPI app with a Vue frontend, served from one process. Async end to end, wi
 - `GET /_health`: the process is up.
 - `GET /_ready`: the database answers.
 - `GET /_metrics`: Prometheus metrics. Keep it off the public internet.
-- `GET /docs`: the OpenAPI docs.
 - `GET /api/v1/options`: the options table, shown on the frontend.
 - `/`: the frontend.
 

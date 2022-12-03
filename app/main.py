@@ -8,14 +8,13 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import get_envs
-from app.const import VERSION
+from app.const import BASE_DIR
 from app.controller import health, options
 from app.database import make_engine, make_session_factory
 from app.middleware.logging import Logging
@@ -38,29 +37,26 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await app.state.engine.dispose()
 
 
-def create_app() -> FastAPI:
+def create_app(web_dist: Path = BASE_DIR / "web" / "dist") -> FastAPI:
     """Build the FastAPI app with its routes, database and frontend.
 
     No connection is opened here. The first request or migration does that.
+
+    Args:
+        web_dist: The built frontend. Without index.html the app serves the API only.
 
     Returns:
         The app.
     """
     env = get_envs()
     logging.basicConfig(level=env.log_level.upper())
-    app = FastAPI(
-        title=env.app_name,
-        version=VERSION,
-        description="Zego: an API layer and a Vue frontend in one app.",
-        lifespan=lifespan,
-    )
+    app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 
     app.state.engine = make_engine(env.database_url)
     app.state.session_factory = make_session_factory(app.state.engine)
 
     app.include_router(health.r)
     app.include_router(options.r)
-    shorten_openapi(app)
 
     # Added last, so Metrics is the outermost and counts every request.
     app.add_middleware(SecurityHeaders)
@@ -68,36 +64,9 @@ def create_app() -> FastAPI:
     app.add_middleware(Metrics)
 
     # Added after the routers, so the frontend's catch-all never shadows an API route.
-    mount_web(app, env.web_dist_path)
+    mount_web(app, web_dist)
 
     return app
-
-
-def shorten_openapi(app: FastAPI) -> None:
-    """Keep only each operation's prose in the OpenAPI schema, not its Args and Returns sections.
-
-    Args:
-        app: The app whose schema is shortened.
-    """
-    generate = app.openapi
-
-    def openapi() -> dict[str, Any]:
-        """Return the schema with shortened operation descriptions.
-
-        Returns:
-            The OpenAPI schema.
-        """
-        schema = generate()
-
-        for path in schema.get("paths", {}).values():
-            for operation in path.values():
-                if isinstance(operation, dict) and operation.get("description"):
-                    prose = operation["description"].split("\n\nArgs:")[0]
-                    operation["description"] = prose.split("\n\nReturns:")[0].strip()
-
-        return schema
-
-    app.openapi = openapi  # type: ignore[method-assign]
 
 
 def mount_web(app: FastAPI, dist: Path) -> None:

@@ -4,7 +4,7 @@ Each `.feature` file describes how one area of the Zego app must behave. An agen
 
 | File | Area |
 | --- | --- |
-| `public.feature` | Health, readiness, metrics, OpenAPI and the docs pages |
+| `public.feature` | Health, readiness and metrics |
 | `options.feature` | `GET /api/v1/options`: rows of the options table, sorted, and the error shape |
 | `frontend.feature` | The built frontend at `/`: the blank page, client routes, assets, and path safety |
 | `security.feature` | Headers every response carries, and how unknown API routes answer |
