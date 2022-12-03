@@ -9,14 +9,23 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException
 
 from app.config import get_envs
 from app.const import BASE_DIR
 from app.controller import health, options
 from app.database import make_engine, make_session_factory
+from app.exception.errors import AppError, NotFound
+from app.exception.handlers import (
+    app_error_handler,
+    http_error_handler,
+    unhandled_error_handler,
+    validation_error_handler,
+)
 from app.middleware.logging import Logging
 from app.middleware.metrics import Metrics
 from app.middleware.security import SecurityHeaders
@@ -57,6 +66,13 @@ def create_app(web_dist: Path = BASE_DIR / "web" / "dist") -> FastAPI:
 
     app.include_router(health.r)
     app.include_router(options.r)
+    app.add_exception_handler(AppError, app_error_handler)  # type: ignore[arg-type]
+    app.add_exception_handler(HTTPException, http_error_handler)  # type: ignore[arg-type]
+    app.add_exception_handler(
+        RequestValidationError,
+        validation_error_handler,  # type: ignore[arg-type]
+    )
+    app.add_exception_handler(Exception, unhandled_error_handler)
 
     # Added last, so Metrics is the outermost and counts every request.
     app.add_middleware(SecurityHeaders)
@@ -94,10 +110,10 @@ def mount_web(app: FastAPI, dist: Path) -> None:
             The file, or index.html when the path is not a file.
 
         Raises:
-            HTTPException: When the path is under /api/, so unknown API routes answer 404.
+            NotFound: When the path is under /api/, so unknown API routes answer 404.
         """
         if path.startswith("api/"):
-            raise HTTPException(status_code=404)
+            raise NotFound()
 
         file = (dist / path).resolve()
 

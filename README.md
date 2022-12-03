@@ -66,6 +66,8 @@ docker run -p 8000:8000 zego
 ## Layout
 
 - `app/clients/`: clients for external services. Add one module per service.
+- `app/exception/`: application errors and their JSON handler.
+- `app/util/`: small helpers.
 - `app/controller/`: routes, one module per feature.
 - `app/service/`: logic behind the routes.
 - `app/repository/`: database access, one module per table.

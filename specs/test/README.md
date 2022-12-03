@@ -28,4 +28,4 @@ No API key is needed. Every route here is public.
 
 ## Errors
 
-Unknown `/api/v1/` routes answer with the default `{"detail": "Not Found"}` body.
+Errors answer with `{"errorMessage": "..."}`. Unknown `/api/v1/` routes answer `{"errorMessage": "Not Found"}`. Invalid requests answer 400 with `{"errorMessage": <the first problem's message>}`.

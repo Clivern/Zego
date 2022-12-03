@@ -14,6 +14,8 @@ A FastAPI skeleton with a Vue frontend served by the same app. It is async end t
 - `app/clients/`: clients for external services, one module per service, such as `stripe.py`. Services call clients. Routes never call a client directly.
 - `app/service/`: logic behind the routes. `health.py` holds the readiness checks.
 - `app/controller/`: HTTP routes, one module per feature. Each module has its own router `r` with its own prefix, such as `options.py` with `/api/v1/options`. `health.py` has `/_health`, `/_ready` and `/_metrics` with no prefix. `main.py` includes every router. Routes never build services or open sessions themselves.
+- `app/exception/`: `AppError` and its subclasses (`NotFound`, `Conflict`). Raise one from a route or service. The handler sends it as `{"errorMessage": message}`, like zyee. Validation errors are 400. `errorMessage` is the first problem's message, so write validator messages without the submitted value. Unhandled errors are 500.
+- `app/util/`: small helpers, such as `new_token()` in `security.py`.
 - `app/schemas.py`: response models.
 - `app/migrations/`: Alembic environment and versions.
 - `web/`: the Vue frontend. It calls `/api/v1/` through `web/src/api/`.

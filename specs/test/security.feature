@@ -18,4 +18,4 @@ Feature: Security headers and errors
     When the user GETs /api/v1/missing
     Then the response is 404
     And the header content-type is "application/json"
-    And the body is {"detail": "Not Found"}
+    And the body is {"errorMessage": "Not Found"}

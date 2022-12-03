@@ -27,4 +27,4 @@ Feature: Options
   Scenario: A trailing slash is not a route
     When the user GETs /api/v1/options/
     Then the response is 404
-    And the body is {"detail": "Not Found"}
+    And the body is {"errorMessage": "Not Found"}
